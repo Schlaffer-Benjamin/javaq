@@ -1,4 +1,4 @@
-package io.github.schlafferbenjamin.javaq;
+package io.github.schlafferbenjamin.javaq.sql;
 
 import java.util.Collections;
 import java.util.List;
@@ -15,13 +15,15 @@ import java.sql.ResultSetMetaData;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;  
+import java.util.Optional;
+
+import io.github.schlafferbenjamin.javaq.SQL;  
 
 public class SqlQuery {
     protected final String sql;
     protected final List<Object> parameters;
 
-    SqlQuery(String sql, List<Object> parameters) {
+    public SqlQuery(String sql, List<Object> parameters) {
         this.sql = sql;
         this.parameters = parameters;
     }

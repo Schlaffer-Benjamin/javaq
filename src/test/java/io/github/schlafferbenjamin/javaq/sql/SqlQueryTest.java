@@ -1,6 +1,9 @@
-package io.github.schlafferbenjamin.javaq;
+package io.github.schlafferbenjamin.javaq.sql;
 
 import org.junit.jupiter.api.Test;
+
+import io.github.schlafferbenjamin.javaq.SQL;
+
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 

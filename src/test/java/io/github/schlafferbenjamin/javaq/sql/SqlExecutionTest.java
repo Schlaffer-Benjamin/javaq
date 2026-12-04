@@ -1,4 +1,4 @@
-package io.github.schlafferbenjamin.javaq;
+package io.github.schlafferbenjamin.javaq.sql;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

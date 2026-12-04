@@ -1,5 +1,8 @@
 package io.github.schlafferbenjamin.javaq;
 
+import io.github.schlafferbenjamin.javaq.sql.SqlBuilder;
+import io.github.schlafferbenjamin.javaq.sql.SqlQuery;
+
 import javax.sql.DataSource;
 
 import java.sql.Connection;
@@ -97,7 +100,14 @@ public final class SQL {
         return connectionProvider != null;
     }
 
-    static Connection openConnection() throws SQLException {
+    /**
+     * Opens a connection using the currently configured connection provider.
+     *
+     * @return an active JDBC connection
+     * @throws SQLException if opening the connection fails
+     * @throws IllegalStateException if no database connection provider is configured
+     */
+    public static Connection openConnection() throws SQLException {
         ConnectionProvider provider = connectionProvider;
         if (provider == null) {
             throw new IllegalStateException(

@@ -1,4 +1,4 @@
-package io.github.schlafferbenjamin.javaq;
+package io.github.schlafferbenjamin.javaq.jq;
 
 import java.util.*;
 import java.util.function.Function;

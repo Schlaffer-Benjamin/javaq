@@ -1,5 +1,6 @@
-package io.github.schlafferbenjamin.javaq;
+package io.github.schlafferbenjamin.javaq.sql;
 
+import io.github.schlafferbenjamin.javaq.JQ;
 import io.github.schlafferbenjamin.javaq.exception.SQLDeleteException;
 
 import java.util.ArrayList;
@@ -25,7 +26,7 @@ public class SqlBuilder extends SqlQuery {
     private Integer limit;
     private Integer offset;
 
-    SqlBuilder(String table) {
+    public SqlBuilder(String table) {
         this(Mode.SELECT, table);
     }
 
@@ -44,7 +45,7 @@ public class SqlBuilder extends SqlQuery {
      * @param table the target database table name
      * @return a new {@link SqlBuilder} in {@code INSERT} mode
      */
-    static SqlBuilder insertInto(String table) {
+    public static SqlBuilder insertInto(String table) {
         return new SqlBuilder(Mode.INSERT, table);
     }
 
@@ -54,7 +55,7 @@ public class SqlBuilder extends SqlQuery {
      * @param table the target database table name
      * @return a new {@link SqlBuilder} in {@code UPDATE} mode
      */
-    static SqlBuilder update(String table) {
+    public static SqlBuilder update(String table) {
         return new SqlBuilder(Mode.UPDATE, table);
     }
 
@@ -64,7 +65,7 @@ public class SqlBuilder extends SqlQuery {
      * @param table the target database table name
      * @return a new {@link SqlBuilder} in {@code DELETE} mode
      */
-    static SqlBuilder delete(String table) {
+    public static SqlBuilder delete(String table) {
         return new SqlBuilder(Mode.DELETE ,table);
     }
 

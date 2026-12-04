@@ -13,6 +13,8 @@ package io.github.schlafferbenjamin.javaq;
 import java.util.List;
 import java.util.Objects;
 
+import io.github.schlafferbenjamin.javaq.jq.Query;
+
 public final class JQ {
     private JQ() {};
 

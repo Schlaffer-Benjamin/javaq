@@ -1,6 +1,7 @@
-package io.github.schlafferbenjamin.javaq;
+package io.github.schlafferbenjamin.javaq.sql;
 
 import io.github.schlafferbenjamin.javaq.exception.SQLDeleteException;
+
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

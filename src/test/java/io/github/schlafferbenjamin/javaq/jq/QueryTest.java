@@ -1,6 +1,8 @@
-package io.github.schlafferbenjamin.javaq;
+package io.github.schlafferbenjamin.javaq.jq;
 
 import org.junit.jupiter.api.Test;
+
+import io.github.schlafferbenjamin.javaq.JQ;
 
 import java.util.Comparator;
 import java.util.List;
