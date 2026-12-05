@@ -38,4 +38,37 @@ public final class CsvQuery implements Iterable<CsvRow> {
             }
         });
     }
+
+    public static CsvQuery fromReader(Supplier<Reader> readerSupplier) {
+        return new CsvQuery(readerSupplier);
+    }
+
+    public CsvQuery delimiter(char delimiter) {
+        this.delimiter = delimiter;
+        return this;
+    }
+
+    public CsvQuery withHeader(boolean hasHeader) {
+        this.hasHeader = hasHeader;
+        return this;
+    }
+
+    public CsvQuery noHeader() {
+        this.hasHeader = false;
+        return this;
+    }
+
+    public CsvQuery skipEmptyLines(boolean skip) {
+        this.skipEmptyLines = skip;
+        return this;
+    }
+
+    public Query<CsvRow> rows() {
+        return JQ.from(this);
+    }
+
+    @Override
+    public Iterator<CsvRow> iterator() {
+        return new CsvIterable(readerSupplier, delimiter, hasHeader, skipEmptyLines).iterator();
+    }
 }
