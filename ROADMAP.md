@@ -6,19 +6,15 @@
     - Pull io.github.schlaffer-benjamin:javaq:1.4 in a fresh project from Maven Central
     - Note any rough edges in the API or ergonomics
 
-## [ ] Step 2: CSV Query Engine (JQ.csv) v1.5
+## [X] Step 2: CSV Query Engine (JQ.csv) v1.5
     - Parse RFC-4180 CSV/TSV lazily (handling quoted commas/newlines)
     - Support headers, where/orderBy/limit, and reuse SQL's record/class row mapper
 
-## [ ] Step 3: Filesystem & Log Query Engine (JQ.files / JQ.lines) v1.6
-    - Fluent directory traversal (recursive, extension, size, modified date filters)
-    - Lazy line-by-line file querying with automatic stream closing
-
-## [ ] Step 4: Zero-Dependency JSON Parser & Query Engine (JQ.json) v1.7
+## [ ] Step 4: Zero-Dependency JSON Parser & Query Engine (JQ.json) v1.6
     - Lightweight recursive-descent JSON parser (JsonNode: object, array, primitives)
     - Fluent path navigation and filtering bridged directly into JQ<JsonNode>
 
-## [ ] Step 5: HTTP Query Wrapper (JQ.http) v1.8
+## [ ] Step 5: HTTP Query Wrapper (JQ.http) v1.7
     - Fluent wrapper over java.net.http.HttpClient (headers, query params, auth)
     - Pipe responses directly into .asJson(), .asCsv(), or .asLines()
 
