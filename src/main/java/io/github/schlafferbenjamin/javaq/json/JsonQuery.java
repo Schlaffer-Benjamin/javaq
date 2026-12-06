@@ -66,4 +66,15 @@ public final class JsonQuery {
     public Query<Map.Entry<String, JsonNode>> entries() {
         return current.entries();
     }
+
+    public String asString() { return current.asString(); }
+    public int asInt() { return current.asInt(); }
+    public long asLong() { return current.asLong(); }
+    public double asDouble() { return current.asDouble(); }
+    public boolean asBoolean() { return current.asBoolean(); }
+
+    @Override
+    public String toString() {
+        return current.toString();
+    }
 }
