@@ -5,7 +5,7 @@
 
   <groupId>io.github.schlaffer-benjamin</groupId>
   <artifactId>javaq</artifactId>
-  <version>1.4</version>
+  <version>1.5</version>
   <packaging>jar</packaging>
 
   <name>JavaQ</name>
