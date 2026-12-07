@@ -10,14 +10,14 @@
     - Parse RFC-4180 CSV/TSV lazily (handling quoted commas/newlines)
     - Support headers, where/orderBy/limit, and reuse SQL's record/class row mapper
 
-## [ ] Step 4: Zero-Dependency JSON Parser & Query Engine (JQ.json) v1.6
+## [X] Step 4: Zero-Dependency JSON Parser & Query Engine (JQ.json) v1.6
     - Lightweight recursive-descent JSON parser (JsonNode: object, array, primitives)
     - Fluent path navigation and filtering bridged directly into JQ<JsonNode>
 
-## [ ] Step 5: HTTP Query Wrapper (JQ.http) v1.7
+## [X] Step 5: HTTP Query Wrapper (JQ.http) v1.7
     - Fluent wrapper over java.net.http.HttpClient (headers, query params, auth)
     - Pipe responses directly into .asJson(), .asCsv(), or .asLines()
 
-## [ ] Step 6: SQL & Release Polish v2.0
+## [X] Step 6: SQL & Release Polish v2.0
     - Add JOIN, GROUP BY/aggregations, and SQL.transaction(...) blocks
     - Bump version in pom.xml, update README, tag release, and deploy via .\mvnw.cmd clean deploy
