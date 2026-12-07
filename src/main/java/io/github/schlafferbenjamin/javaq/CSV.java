@@ -1,5 +1,6 @@
 package io.github.schlafferbenjamin.javaq;
 
+import io.github.schlafferbenjamin.javaq.csv.CsvBuilder;
 import io.github.schlafferbenjamin.javaq.csv.CsvQuery;
 import java.io.StringReader;
 import java.nio.charset.Charset;
@@ -23,4 +24,12 @@ public class CSV {
     public static CsvQuery of(String rawCsv) {
         return CsvQuery.fromReader(() -> new StringReader(rawCsv));
     } 
+
+    public static CsvBuilder to(String filePath) {
+        return new CsvBuilder(filePath);
+    }
+
+    public static CsvBuilder appendTo(String filePath) {
+        return CsvBuilder.append(filePath);
+    }
 }
