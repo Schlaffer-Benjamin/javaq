@@ -85,9 +85,10 @@ public final class CsvBuilder {
         }
     }
 
-    /**
+/**
      * Exports a list of Java {@code record} instances to CSV, automatically inferring
      * column headers from the record component names unless custom headers were set.
+     * Supports public, package-private, and method-local records.
      *
      * @param <T>     the record type
      * @param records the records to export
@@ -97,7 +98,8 @@ public final class CsvBuilder {
         if (records.isEmpty()) {
             return writeRows(List.of());
         }
-        RecordComponent[] components = records.get(0).getClass().getRecordComponents();
+        Class<?> recordClass = records.get(0).getClass();
+        RecordComponent[] components = recordClass.getRecordComponents();
         if (this.headers == null) {
             this.headers = Arrays.stream(components)
                     .map(RecordComponent::getName)
@@ -108,7 +110,9 @@ public final class CsvBuilder {
             List<String> row = new ArrayList<>(components.length);
             for (RecordComponent comp : components) {
                 try {
-                    Object val = comp.getAccessor().invoke(rec);
+                    var accessor = comp.getAccessor();
+                    accessor.setAccessible(true);
+                    Object val = accessor.invoke(rec);
                     row.add(val == null ? "" : String.valueOf(val));
                 } catch (ReflectiveOperationException e) {
                     throw new RuntimeException("Failed to read record component: " + comp.getName(), e);
@@ -117,9 +121,7 @@ public final class CsvBuilder {
             rows.add(row);
         }
         return writeRows(rows);
-    }
-
-    /**
+    }    /**
      * Exports a list of maps to CSV, inferring headers from the first map's keys
      * if {@link #headers(String...)} was not explicitly called.
      *
