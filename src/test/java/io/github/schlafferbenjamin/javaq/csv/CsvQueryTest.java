@@ -98,4 +98,34 @@ class CsvQueryTest {
                 CSV.of("a,b\n\"unclosed,value").rows().toList()
         );
     }
+
+    record Person(String firstName, int age, boolean active) {}
+
+    public static class Product {
+        public String name;
+        public double price;
+    }
+
+    @Test
+    void mapsWholeCsvToRecordsAndPojoClasses() {
+        String csv = """
+                first_name,age,active
+                Alice,25,true
+                Bob,17,false
+                """;
+
+        List<Person> people = CSV.of(csv).as(Person.class).toList();
+        assertEquals(List.of(
+                new Person("Alice", 25, true),
+                new Person("Bob", 17, false)
+        ), people);
+
+        CsvRow row = CSV.of(csv).rows().first();
+        assertEquals(new Person("Alice", 25, true), row.as(Person.class));
+
+        Product product = CSV.of("Laptop,1299.99").noHeader()
+                .rows().first().as(Product.class);
+        assertEquals("Laptop", product.name);
+        assertEquals(1299.99, product.price);
+    }
 }

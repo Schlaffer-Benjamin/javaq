@@ -85,7 +85,8 @@ public final class CsvBuilder {
         }
     }
 
-/**
+    
+    /**
      * Exports a list of Java {@code record} instances to CSV, automatically inferring
      * column headers from the record component names unless custom headers were set.
      * Supports public, package-private, and method-local records.
@@ -121,7 +122,9 @@ public final class CsvBuilder {
             rows.add(row);
         }
         return writeRows(rows);
-    }    /**
+    }  
+    
+    /**
      * Exports a list of maps to CSV, inferring headers from the first map's keys
      * if {@link #headers(String...)} was not explicitly called.
      *

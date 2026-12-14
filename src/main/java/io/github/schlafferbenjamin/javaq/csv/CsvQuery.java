@@ -67,6 +67,20 @@ public final class CsvQuery implements Iterable<CsvRow> {
         return JQ.from(this);
     }
 
+    /**
+     * Maps every CSV row to the requested target type.
+     *
+     * @param <T> the target type
+     * @param type the target class
+     * @return a lazy query of mapped objects
+     */
+    public <T> Query<T> as(Class<T> type) {
+        if (type == null) {
+            throw new NullPointerException("Target type cannot be null");
+        }
+        return rows().select(row -> row.as(type));
+    }
+
     @Override
     public Iterator<CsvRow> iterator() {
         return new CsvIterable(readerSupplier, delimiter, hasHeader, skipEmptyLines).iterator();

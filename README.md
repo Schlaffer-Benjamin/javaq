@@ -27,6 +27,21 @@ List<String> activeAdultNames = JQ.from(users)
     .toList();
 ```
 
+### CSV mapping
+
+Map CSV rows directly to Java records or no-argument classes:
+
+```java
+record User(String firstName, int age, boolean active) {}
+
+List<User> users = CSV.from("users.csv")
+    .as(User.class)
+    .toList();
+```
+
+CSV can also be created from an in-memory string, and individual rows can be mapped with
+`CSV.of(csv).rows().first().as(User.class)`.
+
 ### SQL queries
 
 Configure the database connection once:
