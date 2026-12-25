@@ -921,4 +921,28 @@ final class OrderedQuery<T> implements Query<T> {
 
         return count == 0 ? OptionalDouble.empty() : OptionalDouble.of(total / count);
     }
+
+
+    /**
+     * Returns the minimum element of this sequence according to the provided {@link Comparator}.
+     *
+     * <p>This is a terminal operation that consumes the sequence. If multiple elements compare
+     * as equal to the minimum, the first one encountered is returned.
+     *
+     * @param comparator the comparator used to order elements
+     * @return an {@link Optional} describing the minimum element, or {@link Optional#empty()}
+     *         if this sequence is empty
+     */
+    public Optional<T> min(Comparator<T> comparator) {
+        Iterator<T> it = iterator();
+
+        if (!it.hasNext()) return Optional.empty();
+
+        T best = it.next();
+        while (it.hasNext()) {
+            T current = it.next();
+            if (comparator.compare(current, best) < 0) best = current;
+        }
+        return Optional.of(best);
+    }
 }
