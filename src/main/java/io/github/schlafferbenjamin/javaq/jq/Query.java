@@ -884,9 +884,12 @@ final class OrderedQuery<T> implements Query<T> {
     }
 
     /**
-     * Calculates the iterated collections sum
-     * @param selector function that extracts a double value from an element
-     * @return the total sum, or 0.0 if the collection is empty
+     * Computes the sum of the {@code double} values projected from each element in this sequence.
+     *
+     * <p>This is a terminal operation that consumes the sequence.
+     *
+     * @param selector a function that extracts a {@code double} value from an element
+     * @return the total sum, or {@code 0.0} if this sequence is empty
      */
     public double sum(ToDoubleFunction<T> selector) {
         double total = 0.0;
@@ -895,5 +898,27 @@ final class OrderedQuery<T> implements Query<T> {
         }
 
         return total;
+    }
+
+    /**
+     * Computes the arithmetic mean of the {@code double} values projected from each element
+     * in this sequence.
+     *
+     * <p>This is a terminal operation that consumes the sequence.
+     *
+     * @param selector a function that extracts a {@code double} value from an element
+     * @return an {@link OptionalDouble} containing the average, or {@link OptionalDouble#empty()}
+     *         if this sequence is empty
+     */
+    public OptionalDouble average(ToDoubleFunction<T> selector) {
+        double total = 0.0;
+        long count = 0;
+
+        for (T item : this) {
+            total += selector.applyAsDouble(item);
+            count++; 
+        }
+
+        return count == 0 ? OptionalDouble.empty() : OptionalDouble.of(total / count);
     }
 }
