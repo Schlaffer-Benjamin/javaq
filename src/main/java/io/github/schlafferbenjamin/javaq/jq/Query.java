@@ -3,6 +3,7 @@ package io.github.schlafferbenjamin.javaq.jq;
 import java.util.*;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.ToDoubleFunction;
 
 import io.github.schlafferbenjamin.javaq.internal.Jq.AbstractIterator;
 import io.github.schlafferbenjamin.javaq.internal.Jq.SortedIterable;
@@ -880,5 +881,19 @@ final class OrderedQuery<T> implements Query<T> {
     @Override
     public Iterator<T> iterator() {
         return new SortedIterable<>(source, comparator).iterator();
+    }
+
+    /**
+     * Calculates the iterated collections sum
+     * @param selector function that extracts a double value from an element
+     * @return the total sum, or 0.0 if the collection is empty
+     */
+    public double sum(ToDoubleFunction<T> selector) {
+        double total = 0.0;
+        for (T item : this) {
+            total += selector.applyAsDouble(item);
+        }
+
+        return total;
     }
 }

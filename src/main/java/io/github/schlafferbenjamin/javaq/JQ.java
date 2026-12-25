@@ -108,5 +108,4 @@ public final class JQ {
         System.out.println("  toList()                 - Materializes all elements into a mutable ArrayList");
         System.out.println("  toSet()                  - Materializes elements into a LinkedHashSet");
     }
-
 }
