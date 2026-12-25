@@ -945,4 +945,20 @@ final class OrderedQuery<T> implements Query<T> {
         }
         return Optional.of(best);
     }
+
+    /**
+     * Returns the minimum element of this sequence according to the natural ordering of the key
+     * extracted by {@code keySelector}.
+     *
+     * <p>This is a terminal operation that consumes the sequence. If multiple elements share
+     * the minimum key, the first one encountered is returned.
+     *
+     * @param <R>         the type of the comparable key
+     * @param keySelector a function that extracts a {@link Comparable} sort key from an element
+     * @return an {@link Optional} describing the minimum element, or {@link Optional#empty()}
+     *         if this sequence is empty
+     */
+    public <R extends Comparable<? super R>> Optional<T> min(Function<T, R> keySelector) {
+        return min(Comparator.comparing(keySelector));
+    }
 }
