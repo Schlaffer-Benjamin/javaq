@@ -961,4 +961,18 @@ final class OrderedQuery<T> implements Query<T> {
     public <R extends Comparable<? super R>> Optional<T> min(Function<T, R> keySelector) {
         return min(Comparator.comparing(keySelector));
     }
+
+    /**
+     * Returns the maximum element of this sequence according to the provided {@link Comparator}.
+     *
+     * <p>This is a terminal operation that consumes the sequence. If multiple elements compare
+     * as equal to the maximum, the first one encountered is returned.
+     *
+     * @param comparator the comparator used to order elements
+     * @return an {@link Optional} describing the maximum element, or {@link Optional#empty()}
+     *         if this sequence is empty
+     */
+    public Optional<T> max (Comparator<T> comparator) {
+        return min(comparator.reversed());
+    }
 }
